@@ -100,7 +100,7 @@ class _EditorScreenState extends State<EditorScreen> {
         }),
         const SizedBox(height: 12),
         DropdownButtonFormField<String>(
-          value: d.genre,
+          initialValue: d.genre,
           decoration: const InputDecoration(labelText: 'Genre'),
           items: [for (final g in genres) DropdownMenuItem(value: g, child: Text(g))],
           onChanged: (v) => setState(() {
@@ -135,9 +135,8 @@ class _EditorScreenState extends State<EditorScreen> {
         ReorderableListView(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          onReorder: (o, n) => setState(() {
+          onReorderItem: (o, n) => setState(() {
             final selected = cur;
-            if (n > o) n--;
             d.chapters.insert(n, d.chapters.removeAt(o));
             _ci = d.chapters.indexOf(selected);
             lib.saveBook(d);
